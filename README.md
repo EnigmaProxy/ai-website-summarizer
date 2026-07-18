@@ -147,7 +147,7 @@ python extract_links.py https://example.com
 ``` env
 OPENAI_API_KEY=
 
-OPENAI_MODEL=gpt-5
+OPENAI_MODEL=gpt-5.6
 
 PROXY_SERVER=http://resi.enigmaproxy.net:12321
 
