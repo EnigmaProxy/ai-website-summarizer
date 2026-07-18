@@ -1,0 +1,22 @@
+# Secrets
+.env
+nodejs/.env
+python/.env
+
+# Dependencies and environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Generated output and local artifacts
+nodejs/output/
+python/output/
+output/
+*.zip
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
