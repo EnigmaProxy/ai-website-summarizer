@@ -1,7 +1,13 @@
 # Secrets
 .env
-nodejs/.env
-python/.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.pypirc
 
 # Dependencies and environments
 node_modules/
@@ -12,11 +18,21 @@ __pycache__/
 
 # Generated output and local artifacts
 nodejs/output/
+nodejs/data/
+nodejs/test-results/
+playwright-report/
 python/output/
 output/
 *.zip
+*.log
+coverage/
+.coverage
+.pytest_cache/
+*.tsbuildinfo
 
 # Editors and operating systems
 .DS_Store
 .idea/
 .vscode/
+Thumbs.db
+Desktop.ini

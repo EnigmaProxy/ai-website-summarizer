@@ -1,19 +1,26 @@
 {
   "name": "ai-website-summarizer-node",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Production-ready website extraction and AI summarization examples.",
+  "description": "Open-source website research dashboard with batch extraction, AI summaries, and EnigmaProxy integration.",
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20.19"
+  },
   "scripts": {
     "summarize": "node summarize.js",
     "summarize:multiple": "node summarize_multiple.js",
     "markdown": "node markdown.js",
     "metadata": "node extract_metadata.js",
     "links": "node extract_links.js",
-    "check": "node --check browser.js && node --check extractor.js && node --check summarizer.js && node --check summarize.js && node --check summarize_multiple.js && node --check markdown.js && node --check extract_metadata.js && node --check extract_links.js",
-    "test": "node --test"
+    "check": "node check.js",
+    "test": "node test-runner.js",
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test:workspace": "node test/workspace.test.js && node test/robots.test.js && node test/proxy-settings.test.js && node test/env.test.js && node test/errors.test.js",
+    "doctor": "node doctor.js",
+    "test:browser": "node test/browser-smoke.js"
   },
   "dependencies": {
     "cheerio": "^1.1.2",

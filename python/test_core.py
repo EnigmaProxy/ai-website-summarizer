@@ -36,7 +36,7 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(validate_url("https://example.com"), "https://example.com")
         with self.assertRaisesRegex(ValueError, "Invalid URL"):
             validate_url("example.com")
-        self.assertIsNone(create_proxy())
+        self.assertIsNone(create_proxy(username="", password=""))
         with self.assertRaisesRegex(ValueError, "incomplete"):
             create_proxy(username="user", password="")
 

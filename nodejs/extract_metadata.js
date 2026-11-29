@@ -1,4 +1,4 @@
-import "dotenv/config";
+import "./env.js";
 
 import { fetchHtml } from "./browser.js";
 import { extractMetadata } from "./metadata.js";

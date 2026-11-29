@@ -1,0 +1,20 @@
+{
+  "name": "enigma-research-workspace",
+  "version": "2.0.0",
+  "private": true,
+  "description": "An open-source website research dashboard powered by Playwright, OpenAI, and optional EnigmaProxy connections.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "setup": "npm ci --prefix nodejs && npm exec --prefix nodejs -- playwright install chromium",
+    "start": "npm start --prefix nodejs",
+    "dev": "npm run dev --prefix nodejs",
+    "test": "npm test --prefix nodejs",
+    "check": "npm run check --prefix nodejs",
+    "check:publish": "node nodejs/publish-check.js",
+    "doctor": "npm run doctor --prefix nodejs",
+    "test:browser": "npm run test:browser --prefix nodejs"
+  }
+}

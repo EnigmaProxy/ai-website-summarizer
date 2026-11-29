@@ -1,17 +1,16 @@
-const DEFAULT_PROXY_SERVER = "http://resi.enigmaproxy.net:12321";
+import { fileURLToPath } from "node:url";
+import { ProxySettings, DEFAULT_PROXY_SERVER } from "./proxy-settings.js";
 
-export function createProxy({
-  server = process.env.PROXY_SERVER || DEFAULT_PROXY_SERVER,
-  username = process.env.PROXY_USERNAME,
-  password = process.env.PROXY_PASSWORD,
-} = {}) {
+export function createProxy(options) {
+  if (options === undefined) return new ProxySettings({ directory: fileURLToPath(new URL("./data/", import.meta.url)) }).get() ?? undefined;
+  const { server = DEFAULT_PROXY_SERVER, username, password } = options;
   if (!username && !password) {
     return undefined;
   }
 
   if (!username || !password) {
     throw new Error(
-      "Proxy configuration is incomplete. Set both PROXY_USERNAME and PROXY_PASSWORD, or leave both unset to connect directly.",
+      "Proxy configuration is incomplete. Provide both username and password, or save a connection in the dashboard.",
     );
   }
 

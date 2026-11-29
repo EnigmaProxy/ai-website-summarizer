@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EnigmaProxy Research — Your web, distilled.</title>
+  <meta name="description" content="An open-source workspace for website extraction and AI research. Built with Playwright and EnigmaProxy.">
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="EnigmaProxy home"><span>EnigmaProxy<span class="brand-sub">RESEARCH WORKSPACE</span></span></a>
+    <div class="workspace-label"><span class="workspace-avatar">P</span><div>Personal workspace<small>Local · Open source</small></div><span class="local-dot"></span></div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <button class="nav-item active" data-view="overview"><span>◫</span>Overview</button>
+      <button class="nav-item" data-view="library"><span>▤</span>Research library<span id="library-count" class="nav-count">0</span></button>
+      <button class="nav-item" data-view="queue"><span>☷</span>Job queue<span id="queue-count" class="nav-count">0</span></button>
+      <button class="nav-item" data-view="settings"><span>⚙</span>Connections</button>
+    </nav>
+    <div class="nav-label collection-heading">COLLECTIONS <button id="add-collection" aria-label="Research a new collection">+</button></div>
+    <div id="collections" class="collections"></div>
+    <div class="sidebar-bottom">
+      <div class="proxy-card"><span class="eyebrow">BUILT FOR THE OPEN WEB</span><h3>Research without borders.</h3><p>Bring a local perspective to your next research project.</p><a class="proxy-link" data-cta="sidebar" href="https://enigmaproxy.net/?tracking=github&amp;utm_medium=opensource&amp;utm_campaign=ai-website-summarizer&amp;utm_content=sidebar" target="_blank" rel="noopener noreferrer">Explore EnigmaProxy <span>↗</span></a></div>
+      <a class="github-link" href="https://github.com/EnigmaProxy/ai-website-summarizer" target="_blank" rel="noopener noreferrer"><span>⌘</span> Open source on GitHub <span>↗</span></a>
+      <div class="profile"><span class="profile-avatar">Y</span><div>Your workspace<small>Saved on this device</small></div><span class="version">v2.0</span></div>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb-title">Overview</strong></div><div class="topbar-right"><button id="preview-sample" class="preview-link">Sample workspace</button><span class="connection-indicator"><i></i>Local workspace</span><a href="https://github.com/EnigmaProxy/ai-website-summarizer#quick-start" target="_blank" rel="noopener noreferrer">Documentation ↗</a></div></header>
+    <div class="page-content">
+      <section class="page-heading"><div><div class="eyebrow" id="page-eyebrow">A LITTLE CLARITY, AT SCALE</div><h1 id="page-title">Your web, distilled<span>.</span></h1><p id="page-description">Turn websites into knowledge. Keep the insights, skip the noise.</p></div><button class="primary" id="new-research"><span>+</span> New research</button></section>
+      <div id="runtime-banner" class="notice error" role="alert" hidden></div>
+      <div id="offline-banner" class="notice error" hidden>Connection lost. Reconnecting to your local workspace…</div>
+      <div id="demo-banner" class="demo-banner" hidden><span><strong>Sample workspace</strong> · Illustrative results. No pages have been fetched.</span><button id="exit-demo">Exit preview ×</button></div>
+      <div id="overview-panel">
+        <section class="stats-grid" aria-label="Workspace statistics">
+          <article class="stat-card"><div>Pages researched <span>▤</span></div><strong id="stat-pages">0</strong><small id="stat-pages-note">Your research starts here</small><div class="mini-bars" aria-hidden="true" id="activity-bars"></div></article>
+          <article class="stat-card"><div>Words extracted <span>≋</span></div><strong id="stat-words">0</strong><small>Readable content, ready to use</small><div class="stat-decoration" aria-hidden="true">Aa</div></article>
+          <article class="stat-card"><div>Completion rate <span>↗</span></div><strong id="stat-rate">—</strong><small id="stat-rate-note">Across finished jobs</small><div class="progress-track"><div id="rate-progress"></div></div></article>
+          <article class="stat-card"><div>Average processing <span>◷</span></div><strong id="stat-time">—</strong><small>Per completed page</small><span class="stat-tag">Browser + extraction + AI</span></article>
+        </section>
+        <section class="research-hero"><div class="hero-copy"><span class="eyebrow"><span class="sparkle">✧</span> FROM URL TO UNDERSTANDING</span><h2>A fresh perspective is<br>just a link away.</h2><p>Extract the essentials from any public webpage.<br>Let AI connect the dots.</p><button class="text-link" id="hero-start">Start a research job <span>↗</span></button></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="art-dot dot-one"></div><div class="art-dot dot-two"></div><div class="floating-paper"><div class="paper-icon">✧</div><div class="paper-line long"></div><div class="paper-line"></div><div class="paper-line short"></div><div class="paper-divider"></div><div class="paper-row"><i></i><div class="paper-line"></div></div><div class="paper-row"><i></i><div class="paper-line short"></div></div><div class="paper-chip">Insight, extracted. <span>✓</span></div></div><span class="art-pill pill-one">⌘ &nbsp; Clean content</span><span class="art-pill pill-two">✧ &nbsp; Structured insights</span><span class="art-star">✳</span></div></section>
+      </div>
+      <section id="research-panel" class="research-panel">
+        <div class="section-heading"><div><h2 id="list-title">Research library <span id="result-count">0</span></h2><p id="list-subtitle">A growing collection of things worth knowing.</p></div><div class="section-actions"><button class="secondary" id="toggle-queue">Ⅱ Pause queue</button><button class="secondary" id="export-all">↓ Export <span class="muted">CSV</span></button></div></div>
+        <div class="table-toolbar"><div class="tabs" role="group" aria-label="Filter jobs"><button class="tab active" data-filter="all">All research</button><button class="tab" data-filter="completed">Completed</button><button class="tab" data-filter="active">In progress</button><button class="tab" data-filter="failed">Needs attention</button></div><label class="search"><span>⌕</span><input id="search" placeholder="Search research…" aria-label="Search research"><kbd>/</kbd></label></div>
+        <div class="table-scroll"><table><thead><tr><th class="source-col">SOURCE</th><th>COLLECTION</th><th>STATUS</th><th>CONNECTION</th><th>CREATED</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="job-rows"></tbody></table></div>
+        <div id="empty-state" class="empty-state"><div class="empty-icon">▤</div><h3>Your next insight starts here.</h3><p>Add a URL to extract content, or explore a sample workspace.</p><div><button class="primary" id="empty-start">+ New research</button><button class="secondary" id="preview-demo">Explore sample data ↗</button></div></div>
+        <div class="table-footer"><span id="showing-count">No research yet</span><span>Local storage <span class="footer-dot">·</span> Auto-saved</span></div>
+      </section>
+      <section id="settings-panel" hidden>
+        <div class="settings-grid"><article class="settings-card"><div class="settings-icon">✧</div><h2>OpenAI</h2><span id="ai-status" class="badge">Checking</span><p>Turn extracted text into structured summaries, key points, keywords, and categories.</p><label>Server environment variable<code>OPENAI_API_KEY=your-key</code></label><p id="model-label"></p><small>AI summaries send extracted page text to OpenAI. API usage is billed to your OpenAI account.</small></article><article class="settings-card"><div class="settings-icon green">↗</div><h2>EnigmaProxy</h2><span id="proxy-status" class="badge">Checking</span><p>Collect public pages from the location you need, with the proxy credentials you generate in your account.</p><form id="proxy-form" class="proxy-form" autocomplete="off">
+<label for="proxy-server">Proxy server</label><input id="proxy-server" type="url" placeholder="http://resi.enigmaproxy.net:12321" required maxlength="2048" spellcheck="false">
+<label for="proxy-username">Username <small>Optional for unauthenticated proxies</small></label><input id="proxy-username" maxlength="2048" spellcheck="false" autocomplete="off">
+<label for="proxy-password">Password</label><input id="proxy-password" type="password" maxlength="2048" autocomplete="new-password" placeholder="Enter your proxy password">
+<small id="password-note">Credentials are saved locally on this device.</small>
+<div class="notice error" id="proxy-error" role="alert" hidden></div>
+<div class="proxy-form-actions"><button type="submit" id="save-proxy" class="primary">Save connection</button><button type="button" id="clear-proxy" class="secondary">Remove connection</button></div>
+</form><a class="primary inline-button" href="https://enigmaproxy.net/?tracking=github&amp;utm_medium=opensource&amp;utm_campaign=ai-website-summarizer&amp;utm_content=connections" target="_blank" rel="noopener noreferrer">Get proxy access ↗</a></article></div>
+        <article class="settings-card setup-note"><h3>Connect once. Research whenever.</h3><p>Edit your proxy connection above and save it. Changes apply to the next job without restarting. Your password is stored locally and never returned by the API. OpenAI settings use the root <code>.env</code> or <code>nodejs/.env</code>. A configured connection has not necessarily been tested.</p><p>For location targeting or sticky sessions, paste the complete username generated by EnigmaProxy. The app uses it unchanged. Direct mode needs no proxy account. Extraction mode needs no AI key.</p><p>This workspace runs on your device. Collected pages are saved in <code>nodejs/data/jobs.json</code>. Delete a job to remove its saved content. Use public pages you are authorized to collect.</p></article>
+      </section>
+      <section class="bottom-banner" id="bottom-banner"><div class="banner-symbol">◎</div><div><strong>Different locations. Better context.</strong><p>Pair your research with EnigmaProxy residential proxies for location-specific perspectives.</p></div><a href="https://enigmaproxy.net/?tracking=github&amp;utm_medium=opensource&amp;utm_campaign=ai-website-summarizer&amp;utm_content=banner" target="_blank" rel="noopener noreferrer">Explore proxies <span>↗</span></a></section>
+      <footer class="page-footer"><span>Made for curious minds. Powered by <a href="https://enigmaproxy.net/?tracking=github&amp;utm_medium=opensource&amp;utm_campaign=ai-website-summarizer&amp;utm_content=footer" target="_blank" rel="noopener noreferrer">EnigmaProxy ↗</a></span><span>Open source. Yours to explore.</span></footer>
+    </div>
+  </main>
+  <dialog id="research-dialog"><form id="research-form"><div class="dialog-heading"><div><span class="eyebrow">FOLLOW YOUR CURIOSITY</span><h2>New research</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close">×</button></div><label for="urls">Source URLs <span>One per line · up to 25 per batch</span></label><textarea id="urls" rows="5" placeholder="https://example.com/article&#10;https://example.com/another-page" required></textarea><div class="form-split"><label>Research mode<select id="mode"><option value="extract">Extract content · no AI key</option><option value="summary">AI summary + extraction</option></select></label><label>Collection<input id="collection-input" maxlength="60" placeholder="e.g. Market intelligence" value="General research" list="collection-options"><datalist id="collection-options"></datalist></label></div><label class="proxy-toggle"><div><strong>Use EnigmaProxy</strong><small id="proxy-help">Use your configured proxy connection.</small></div><input id="use-proxy" type="checkbox" role="switch"></label><p class="form-note">Public HTTP(S) pages only. Robots rules are checked. AI mode sends extracted text to OpenAI. Up to 2 jobs run at a time.</p><div id="form-error" class="notice error" role="alert" hidden></div><div class="dialog-footer"><button class="secondary close-dialog" type="button">Cancel</button><button class="primary" id="submit-research" type="submit">Start research ↗</button></div></form></dialog>
+  <dialog id="detail-dialog" class="detail-dialog"><div class="dialog-heading"><div><span class="eyebrow">RESEARCH NOTEBOOK</span><h2 id="detail-title"></h2></div><button type="button" class="icon-button close-dialog" aria-label="Close">×</button></div><div id="detail-content"></div><div class="dialog-footer"><button class="secondary" id="copy-result">Copy Markdown</button><button class="secondary" id="export-json">↓ JSON</button><button class="primary" id="export-markdown">↓ Markdown</button></div></dialog>
+  <div id="toast" role="status" hidden></div>
+</body></html>

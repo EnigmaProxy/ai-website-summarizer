@@ -19,7 +19,7 @@ export function validateUrl(value) {
 }
 
 export async function createBrowser(options = {}) {
-  const proxy = createProxy(options.proxy);
+  const proxy = options.proxy === null ? undefined : options.proxy ?? createProxy();
   try {
     return await chromium.launch({ headless: true, ...(proxy ? { proxy } : {}) });
   } catch (error) {

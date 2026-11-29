@@ -2,7 +2,7 @@ import OpenAI from "openai";
 
 import { SUMMARY_PROMPT, SUMMARY_SCHEMA } from "./prompts.js";
 
-export const DEFAULT_MODEL = process.env.OPENAI_MODEL || "gpt-5.6";
+export const DEFAULT_MODEL = process.env.OPENAI_MODEL || "gpt-6.2-sol";
 
 export async function summarizeWebsite(title, content, options = {}) {
   const apiKey = options.apiKey ?? process.env.OPENAI_API_KEY;
@@ -25,7 +25,7 @@ export async function summarizeWebsite(title, content, options = {}) {
           schema: SUMMARY_SCHEMA,
         },
       },
-    });
+    }, { signal: options.signal, timeout: 60_000 });
     if (!response.output_text) throw new Error("OpenAI returned an empty response.");
     return JSON.parse(response.output_text);
   } catch (error) {
@@ -33,7 +33,7 @@ export async function summarizeWebsite(title, content, options = {}) {
       throw new Error("OpenAI returned an invalid structured response.");
     }
     const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`OpenAI request failed: ${message}`);
+    throw new Error(`OpenAI request failed: ${message}`, { cause: error });
   }
 }
 

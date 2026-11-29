@@ -6,7 +6,7 @@ from openai import OpenAI
 
 from prompts import SUMMARY_PROMPT, SUMMARY_SCHEMA
 
-DEFAULT_MODEL = os.getenv("OPENAI_MODEL", "gpt-5.6")
+DEFAULT_MODEL = os.getenv("OPENAI_MODEL", "gpt-6.2-sol")
 
 
 class WebsiteSummary(TypedDict):
